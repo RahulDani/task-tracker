@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Task Manager</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Task Tracker</h1>
+            <div class="badge-container">
+                <span class="badge">Host: {{ hostname }}</span>
+                <span class="badge env">Env: {{ environment }}</span>
+            </div>
+        </header>
+
+        <form action="/tasks/add" method="POST" class="task-form">
+            <input type="text" name="title" placeholder="Enter a new task..." required>
+            <button type="submit">Add Task</button>
+        </form>
+
+        <ul class="task-list">
+            {% for id, title, completed in tasks %}
+            <li class="task-item">
+                <span>{{ title }}</span>
+                <form action="/tasks/delete/{{ id }}" method="POST" style="margin: 0;">
+                    <button type="submit" class="delete-btn">✕</button>
+                </form>
+            </li>
+            {% else %}
+            <li class="empty-state">No tasks yet. Add one above!</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

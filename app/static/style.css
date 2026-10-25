@@ -1,0 +1,70 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+}
+.container {
+    background: #ffffff;
+    max-width: 480px;
+    width: 100%;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+header {
+    border-bottom: 1px solid #e1e4e8;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+h1 { margin: 0 0 8px 0; font-size: 24px; color: #1f2937; }
+.badge-container { display: flex; gap: 8px; }
+.badge {
+    font-size: 11px;
+    background: #e5e7eb;
+    color: #374151;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+}
+.badge.env { background: #dbeafe; color: #1e40af; }
+.task-form { display: flex; gap: 8px; margin-bottom: 20px; }
+.task-form input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+}
+.task-form button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+.task-form button:hover { background: #1d4ed8; }
+.task-list { list-style: none; padding: 0; margin: 0; }
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+.delete-btn {
+    background: transparent;
+    border: none;
+    color: #9ca3af;
+    font-size: 16px;
+    cursor: pointer;
+}
+.delete-btn:hover { color: #ef4444; }
+.empty-state { text-align: center; color: #9ca3af; padding: 16px; }
