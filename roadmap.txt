@@ -1,0 +1,74 @@
+================================================
+  DEVOPS LAB APP — 5 PHASE PLAN (task-tracker)
+================================================
+
+PHASE 1 — MANUAL CLOUD DEPLOYMENT   (3-4 weeks)
+  Run alongside the SAA course.
+- Launch t2/t3.micro EC2, SSH in, clone repo, run app on :8000
+- Security Groups (open only what is needed)
+- IAM Role on EC2 (no hardcoded keys)
+- Nginx reverse proxy + systemd service for the app
+- S3 for static assets (and CloudFront static caching practice)
+- Move SQLite -> RDS PostgreSQL (moved up from Phase 3)
+  - RDS free tier / low-cost: db.t3.micro or db.t4g.micro, Multi-AZ OFF, current PG version
+  - RDS security group allows port 5432 ONLY from EC2 security group
+  - DB host/user/password via environment variables
+- ALB with 2 EC2 instances, refresh to see hostname change
+- Route 53 domain (optional)
+- [OPTIONAL] boto3 script: list EC2 instances and their state
+
+  Milestone: app on 2 EC2s behind ALB, sharing one RDS.
+
+PHASE 2 — CONTAINERIZATION   (2-3 weeks)
+- Multi-stage Dockerfile + .dockerignore
+- Docker Compose: app + PostgreSQL
+- Test ephemeral vs persistent data (volumes)
+- Push image to Docker Hub / ECR
+- Run the container on EC2 instead of raw Python
+- [OPTIONAL] boto3 script: upload backups/artifacts to S3
+
+  Milestone: app runs as a container on EC2.
+
+  >>> AWS SAA EXAM WINDOW: after Phase 2 <<<
+  Course done + 2 weeks mocks (75%+) -> pay -> book -> sit.
+
+PHASE 3 — INFRASTRUCTURE AS CODE   (4 weeks)
+- Terraform: VPC, subnets, EC2, security groups, ALB, S3, IAM
+- Terraform provisions the RDS PostgreSQL you built by hand in Phase 1
+- Remote state in S3 (basic)
+- terraform destroy + apply to rebuild everything in one command
+
+  Milestone: whole infra built from code.
+
+PHASE 4 — CI/CD AUTOMATION   (3 weeks)
+- GitHub Actions (or Jenkins)
+- Pipeline: push -> tests -> Docker build -> push to ECR -> deploy
+- Secrets handled via GitHub Secrets / env vars
+
+  Milestone: git push deploys automatically.
+
+PHASE 5 — ORCHESTRATION & OBSERVABILITY   (4-5 weeks)
+- Kubernetes on minikube or kind first (free)
+- Manifests: Deployment, Service, ConfigMap, Secret, Ingress
+- Use /healthz and /ready as liveness/readiness probes
+- Helm basics
+- Prometheus metrics + Grafana dashboard
+- EKS only briefly (control plane ~$0.10/hr), destroy right after
+
+  Milestone: app on K8s with a live monitoring dashboard.
+
+------------------------------------------------
+COST RULES (do not skip)
+------------------------------------------------
+- $5 budget alert, email at $1
+- Stop EC2 and RDS when not working
+  (RDS auto-restarts after 7 days, so check it)
+- Delete unused RDS snapshots after testing
+- No NAT Gateway, no Multi-AZ RDS
+- Delete the ALB when you are done for the week
+- Always terraform destroy after practice
+
+SAA TIE-INS:
+  EC2/SG/IAM role -> Phase 1    RDS + SG-to-SG rule -> Phase 1
+  ALB + health checks -> Phase 1    S3 + CloudFront -> Phase 1
+================================================

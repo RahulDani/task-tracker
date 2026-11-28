@@ -16,7 +16,7 @@ app.mount("/static", StaticFiles(directory="app/static"), name="static")
 START_TIME = time.time()
 DB_FILE = os.getenv("DB_FILE", "tasks.db")
 
-def init_db():
+def init_db():          
     conn = sqlite3.connect(DB_FILE)
     cursor = conn.cursor()
     cursor.execute("""
